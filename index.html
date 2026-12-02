@@ -1,0 +1,232 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Grammar Practice 2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Outfit:wght@600;800&display=swap">
+<style>
+/* Layout: one centered reading column, two tabs, questions as a quiet list */
+:root{--bg:#f4f5f2;--card:#ffffff;--ink:#1d2421;--muted:#5b6661;--line:#dde2de;--accent:#2e6a57;--accent-ink:#ffffff;--soft:#e6efeb;--good:#1d7a48;--good-bg:#e3f3e9;--bad:#b3261e;--bad-bg:#fbe8e6;--hl:#fff1bf;
+--display:"Outfit",system-ui,sans-serif;--body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#131816;--card:#1b2220;--ink:#e6ebe8;--muted:#9fb0a8;--line:#2e3834;--accent:#7cc7ad;--accent-ink:#0d1714;--soft:#20302a;--good:#74d39d;--good-bg:#173224;--bad:#ff8a80;--bad-bg:#3a1d1b;--hl:#4a4224;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131816;--card:#1b2220;--ink:#e6ebe8;--muted:#9fb0a8;--line:#2e3834;--accent:#7cc7ad;--accent-ink:#0d1714;--soft:#20302a;--good:#74d39d;--good-bg:#173224;--bad:#ff8a80;--bad-bg:#3a1d1b;--hl:#4a4224;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--body);margin:0}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font:800 clamp(1.6rem,4vw,2.1rem)/1.15 var(--display);margin:4px 0 6px;text-wrap:balance}
+.lead{color:var(--muted);margin:0 0 18px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:22px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding-top:6px}
+.tabs button{font:600 1rem var(--body);background:none;border:none;border-bottom:3px solid transparent;color:var(--muted);padding:10px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs button:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h2{font:600 1.3rem var(--display);margin:30px 0 10px;text-wrap:balance}
+h2:first-child{margin-top:0}
+h3{font:600 1.02rem var(--body);margin:18px 0 6px}
+p,li{max-width:68ch}
+ul{padding-left:1.2em;margin:6px 0}
+.ex{color:var(--muted)}
+.ex b{color:var(--ink);font-weight:600}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 3px}
+.ok{color:var(--good);font-weight:600}.no{color:var(--bad);font-weight:600}
+.tw{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:.95rem;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--soft);font-weight:600}
+tr:last-child td{border-bottom:none}
+.letter{font:800 1.05rem var(--display);color:var(--accent);width:44px}
+.note{background:var(--soft);border-radius:10px;padding:10px 14px;margin:12px 0;max-width:68ch}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 12px}
+.qt{font-weight:600;margin-bottom:8px}
+.qt .n{color:var(--accent);font-family:var(--display);margin-right:6px}
+.quote{display:block;font-weight:400;font-style:italic;color:var(--muted);margin-top:2px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin:6px 0;cursor:pointer}
+.opt input{margin-top:6px;accent-color:var(--accent);flex:none}
+.opt .l{font-weight:700;min-width:1.2em}
+.done .opt{cursor:default}
+.opt.good{background:var(--good-bg);border-color:var(--good)}
+.opt.bad{background:var(--bad-bg);border-color:var(--bad)}
+.fb{display:none;margin-top:10px;padding:9px 12px;border-radius:9px;background:var(--soft);font-size:.95rem}
+.done .fb{display:block}
+.fb .v{font-weight:700;margin-right:4px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.btn{font:700 1rem var(--body);padding:12px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.warn{color:var(--bad);min-height:1.3em;margin:8px 0 0}
+.score{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.score.on{display:block}
+.score b{font:800 1.6rem var(--display)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font-size:.85rem;border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.filters button{font:600 .88rem var(--body);border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 12px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<div class="wrap">
+  <div class="eyebrow">Grammar Practice 2</div>
+  <h1>Relative, noun &amp; adverb clauses and conditionals</h1>
+  <p class="lead">Read the review first, then answer all 50 questions. Answers and explanations appear only after you press <b>Check answers</b>.</p>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t1" aria-selected="true" aria-controls="p1">1 · Grammar review</button>
+    <button role="tab" id="t2" aria-selected="false" aria-controls="p2">2 · Practice questions</button>
+  </div>
+
+  <section id="p1" role="tabpanel" aria-labelledby="t1">
+    <h2>1. Relative clauses</h2>
+    <p>A relative clause gives more information about a noun (a person, place, thing or animal). It starts with a relative pronoun or adverb that <b>replaces</b> that noun inside the clause.</p>
+    <div class="tw"><table>
+      <tr><th>Word</th><th>Use</th><th>Example</th></tr>
+      <tr><td><b>who</b></td><td>people (subject)</td><td>The girl <mark>who</mark> won is my sister.</td></tr>
+      <tr><td><b>whom</b></td><td>people (object, or after a preposition)</td><td>The man <mark>whom</mark> I met was friendly. / The woman to <mark>whom</mark> I spoke…</td></tr>
+      <tr><td><b>whose</b></td><td>possession: always followed by a noun</td><td>The student <mark>whose bag</mark> is missing is here.</td></tr>
+      <tr><td><b>which</b></td><td>things and animals</td><td>The book <mark>which</mark> I bought is interesting.</td></tr>
+      <tr><td><b>that</b></td><td>people or things (defining clauses)</td><td>The movie <mark>that</mark> we watched was great.</td></tr>
+      <tr><td><b>where</b></td><td>places (= in/at which)</td><td>This is the house <mark>where</mark> I grew up.</td></tr>
+    </table></div>
+    <div class="note"><b>Quick test:</b> look at the word right after the gap. A noun (laptop, car, paintings) → <b>whose</b>. A full clause about a place (we had dinner, my grandparents live) → <b>where</b>. A verb (lives, won, teaches) → <b>who</b> for people, <b>which/that</b> for things.</div>
+
+    <h2>2. Noun clauses</h2>
+    <p>A noun clause does the job of a noun: it can be the <b>subject</b>, the <b>object</b> or a complement of a sentence.</p>
+    <div class="tw"><table>
+      <tr><th>Word</th><th>Example</th></tr>
+      <tr><td>that</td><td>I believe <mark>that she is honest</mark>.</td></tr>
+      <tr><td>what</td><td>I don't know <mark>what he wants</mark>. / <mark>What he said</mark> surprised everyone. (subject)</td></tr>
+      <tr><td>who</td><td><mark>Who she is</mark> remains a mystery.</td></tr>
+      <tr><td>where / when / why / how</td><td>Tell me <mark>where you live</mark>. / I understand <mark>why she left</mark>. / He explained <mark>how the machine works</mark>.</td></tr>
+      <tr><td>whether / if</td><td>I don't know <mark>whether he will come</mark>.</td></tr>
+    </table></div>
+    <div class="note"><b>Word order:</b> a noun clause uses statement order, not question order: <i>Can you tell me where the bank <u>is</u>?</i> (not <i>where is the bank</i>).</div>
+
+    <h2>3. Adverb clauses</h2>
+    <p>An adverb clause is a dependent clause that adds information about time, reason, condition or contrast. It cannot stand alone; it needs an independent clause.</p>
+    <div class="tw"><table>
+      <tr><th>Function</th><th>Conjunctions</th><th>Example</th></tr>
+      <tr><td>Time</td><td>when, before, after, while, until, as soon as</td><td>Call me <mark>when</mark> you arrive.</td></tr>
+      <tr><td>Reason</td><td>because, since, as</td><td>I stayed home <mark>because</mark> I was sick.</td></tr>
+      <tr><td>Condition</td><td>if, unless (= if … not)</td><td>We will go <mark>if</mark> it stops raining. / You can't enter <mark>unless</mark> you have an ID.</td></tr>
+      <tr><td>Contrast</td><td>although, even though</td><td><mark>Although</mark> it was late, she continued working.</td></tr>
+    </table></div>
+    <div class="note"><b>Choose by meaning.</b> Read both clauses and ask how they relate: does one happen at the same time or after the other (time), cause it (reason), depend on it (condition), or go against what you expect (contrast)?</div>
+
+    <h2>4. Conditional sentences</h2>
+    <div class="tw"><table>
+      <tr><th>Type</th><th>If clause</th><th>Main clause</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><b>0</b></td><td>simple present</td><td>simple present</td><td>general truths, scientific facts</td><td>If you heat ice, it <mark>melts</mark>.</td></tr>
+      <tr><td><b>1</b></td><td>simple present</td><td>will + V1</td><td>real possibility (present/future)</td><td>If I study hard, I <mark>will pass</mark>.</td></tr>
+      <tr><td><b>2</b></td><td>simple past</td><td>would + V1</td><td>imaginary present/future</td><td>If I had more money, I <mark>would buy</mark> a car.</td></tr>
+      <tr><td><b>3</b></td><td>past perfect (had + V3)</td><td>would have + V3</td><td>imaginary past (regret)</td><td>If I had studied harder, I <mark>would have passed</mark>.</td></tr>
+    </table></div>
+    <ul>
+      <li>Type 2 means the condition is not true now: <i>If I had more money…</i> = I don't have enough money.</li>
+      <li>Type 3 means the condition did not happen: <i>If I had studied harder…</i> = I didn't study hard enough.</li>
+      <li><b>could / might</b> can replace would: <i>We could have won if our best player hadn't been injured.</i></li>
+      <li>In Type 2, use <b>were</b> for all subjects in formal hypotheticals: <i>If I were you…</i></li>
+      <li>Don't put <b>will</b> right after <i>if</i> in Type 1. Use a comma when the if-clause comes first.</li>
+    </ul>
+    <div class="bar"><button class="btn primary" id="goQ">Start the practice questions →</button></div>
+  </section>
+
+  <section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+    <div class="score" id="score"></div>
+    <div class="filters" id="filters" hidden></div>
+    <div id="qs"></div>
+    <p class="warn" id="warn"></p>
+    <div class="bar">
+      <button class="btn primary" id="check">Check answers</button>
+      <button class="btn" id="reset">Clear and try again</button>
+    </div>
+  </section>
+</div>
+
+<script>
+// [question, quote-or-"", [A,B,C,D], correct index, topic, explanation]
+const Q=[
+["The woman _____ lives next door is a doctor.","",["which","who","where","whose"],1,"Relative clause","\"The woman\" is a person and the gap is followed by a verb (lives), so use who."],
+["If it rains tomorrow, we _____ the picnic.","",["cancelled","would cancel","will cancel","had cancelled"],2,"Conditional","Type 1: a real future possibility. If + simple present (rains), will + V1."],
+["I don't know _____ she is absent today.","",["why","which","whose","where"],0,"Noun clause","The clause asks for the reason she is absent, so use why."],
+["The students stayed inside _____ it was raining heavily.","",["unless","although","if","because"],3,"Adverb clause","The rain is the reason they stayed inside, so use because."],
+["If I _____ more free time, I would learn Japanese.","",["have","had","will have","had had"],1,"Conditional","Type 2: \"would learn\" in the main clause needs the simple past (had) in the if-clause."],
+["The book _____ you lent me was very interesting.","",["who","where","that","whose"],2,"Relative clause","\"The book\" is a thing, so use that (or which)."],
+["She asked me _____ I had finished the assignment.","",["whether","what","whose","which"],0,"Noun clause","This reports a yes/no question, so use whether (or if)."],
+["If they had left earlier, they _____ the train.","",["catch","will catch","would catch","would have caught"],3,"Conditional","Type 3: had left (past perfect) → would have + V3 (caught)."],
+["We will start the meeting _____ the manager arrives.","",["unless","when","because","although"],1,"Adverb clause","Time: the meeting starts at the moment he arrives, so use when."],
+["The student _____ laptop was stolen reported it to the teacher.","",["who","which","whose","whom"],2,"Relative clause","A noun (laptop) follows the gap and shows possession, so use whose."],
+["_____ he said surprised everyone.","",["What","Where","When","Which"],0,"Noun clause","\"What he said\" is the subject of \"surprised\". It means \"the thing that he said\"."],
+["If you heat water to 100°C at standard atmospheric pressure, it _____.","",["boiled","would boil","had boiled","boils"],3,"Conditional","Zero conditional for a scientific fact: present + present (boils)."],
+["The restaurant _____ we had dinner was very crowded.","",["who","where","whose","which"],1,"Relative clause","A place, and the clause is complete (we had dinner), so use where (= at which)."],
+["I will call you _____ I arrive at the airport.","",["as soon as","although","unless","because"],0,"Adverb clause","Time: \"as soon as\" means immediately when you arrive."],
+["She doesn't know _____ the package will arrive.","",["whose","which","when","who"],2,"Noun clause","The clause asks about the time of arrival, so use when."],
+["If he _____ harder, he would pass the examination.","",["studies","has studied","will study","studied"],3,"Conditional","Type 2: \"would pass\" needs the simple past (studied) in the if-clause."],
+["The teacher _____ teaches our English class is friendly.","",["who","where","whose","when"],0,"Relative clause","A person, followed by a verb (teaches), so use who."],
+["We could have won the match if our best player _____ injured.","",["isn't","wasn't","hadn't been","wouldn't be"],2,"Conditional","Type 3 (\"could have won\") needs the past perfect: hadn't been."],
+["_____ you study regularly, you will improve your English.","",["Although","If","Unless","Whether"],1,"Adverb clause","Condition (Type 1): improving depends on studying, so use if. \"Unless\" would mean the opposite."],
+["I believe _____ she is telling the truth.","",["what","where","who","that"],3,"Noun clause","After believe, a complete statement is introduced by that."],
+["The phone _____ I bought yesterday is already broken.","",["where","whose","which","who"],2,"Relative clause","\"The phone\" is a thing, so use which."],
+["If I were the principal, I _____ more learning facilities.","",["would provide","will provide","provided","would have provided"],0,"Conditional","Type 2 (If I were…): would + V1."],
+["The children went to bed _____ their parents arrived home.","",["whether","after","unless","although"],1,"Adverb clause","Time sequence: first the parents arrived, then the children went to bed, so use after."],
+["Can you tell me _____ the nearest bank is?","",["who","whose","which","where"],3,"Noun clause","The question asks for a place, so use where (with statement order: the bank is)."],
+["The man _____ car was damaged called the police.","",["whose","whom","which","where"],0,"Relative clause","A noun (car) follows and shows possession, so use whose."],
+["If you don't hurry, you _____ the bus.","",["missed","would miss","will miss","had missed"],2,"Conditional","Type 1: if + present (don't hurry), will + V1."],
+["I wonder _____ they decided to cancel the event.","",["whose","why","which","whom"],1,"Noun clause","The clause asks for the reason, so use why."],
+["_____ she was tired, she continued working.","",["Because","If","Unless","Although"],3,"Adverb clause","Contrast: being tired would normally make you stop, so use although."],
+["The movie _____ we watched last night was exciting.","",["who","where","that","whose"],2,"Relative clause","A thing, so use that (or which)."],
+["If she had followed the instructions, she _____ the mistake.","",["would not have made","will not make","would not make","did not make"],0,"Conditional","Type 3: had followed → would (not) have + V3."],
+["He explained _____ the machine works.","",["whose","how","who","which"],1,"Noun clause","The clause describes the way the machine works, so use how."],
+["You cannot enter the building _____ you have an identification card.","",["although","because","unless","when"],2,"Adverb clause","Unless = if … not: you cannot enter if you do not have a card."],
+["The girl _____ won the competition received a trophy.","",["who","which","whose","where"],0,"Relative clause","A person, followed by a verb (won), so use who."],
+["If I _____ you, I would accept the job offer.","",["am","will be","had been","were"],3,"Conditional","Type 2 advice: \"If I were you\" (were for all subjects)."],
+["She was happy _____ she received good news.","",["unless","because","although","so that"],1,"Adverb clause","The good news is the reason she was happy, so use because."],
+["I am not sure _____ he will attend the conference.","",["where","whose","whether","which"],2,"Noun clause","A yes/no idea (will he attend or not?), so use whether."],
+["The village _____ my grandparents live is near the mountains.","",["where","who","whose","whom"],0,"Relative clause","A place, with a complete clause after it (my grandparents live), so use where."],
+["If we had known about the traffic, we _____ a different route.","",["take","will take","would take","would have taken"],3,"Conditional","Type 3: had known → would have + V3 (taken)."],
+["Please tell me _____ you need for the project.","",["who","what","where","when"],1,"Noun clause","\"Need\" has no object here; what fills it (the things you need)."],
+["The students listened carefully _____ the teacher explained the instructions.","",["although","unless","while","so"],2,"Adverb clause","Time: both actions happened at the same time, so use while."],
+["The woman to _____ I spoke was very helpful.","",["whom","whose","which","where"],0,"Relative clause","After a preposition (to), a person takes whom."],
+["If he saves enough money, he _____ a new laptop.","",["bought","would buy","had bought","will buy"],3,"Conditional","Type 1: if + present (saves), will + V1."],
+["_____ they will choose as the team leader is still unclear.","",["Where","Who","When","Which"],1,"Noun clause","The subject clause refers to a person (the team leader), so use who."],
+["We will go hiking _____ the weather is good.","",["although","so","if","unless"],2,"Adverb clause","Condition: hiking depends on good weather, so use if."],
+["The artist _____ paintings are displayed here is from Japan.","",["whose","who","which","where"],0,"Relative clause","A noun (paintings) follows and shows possession, so use whose."],
+["If I had more money, I _____ a bigger house.","",["buy","will buy","had bought","would buy"],3,"Conditional","Type 2: if + past (had), would + V1."],
+["She finished her homework _____ she watched television.","",["unless","before","whether","because"],1,"Adverb clause","Time sequence: homework first, then television, so use before."],
+["I cannot remember _____ I put my keys.","",["who","whose","where","which"],2,"Noun clause","The clause asks for a place, so use where."],
+["The laptop _____ stopped working belongs to my brother.","",["which","who","whose","where"],0,"Relative clause","A thing, followed by a verb (stopped), so use which."],
+["If they had practiced more, they _____ the competition.","",["win","will win","would win","would have won"],3,"Conditional","Type 3: had practiced → would have + V3 (won)."]
+];
+const L="ABCD", KEY="gp2-answers";
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
+function render(){
+  $("qs").innerHTML=Q.map((q,i)=>`<div class="q" id="q${i}" data-topic="${q[4]}"><div class="qt"><span class="n">${i+1}.</span>${esc(q[0])}${q[1]?`<span class="quote">${esc(q[1])}</span>`:""}</div>`+
+    q[2].map((o,j)=>`<label class="opt"><input type="radio" name="r${i}" value="${j}" ${saved[i]==j?"checked":""}><span class="l">${L[j]}.</span><span>${esc(o)}</span></label>`).join("")+
+    `<div class="fb"></div></div>`).join("");
+}
+render();
+document.addEventListener("change",e=>{if(e.target.name&&e.target.name[0]==="r"){saved[e.target.name.slice(1)]=+e.target.value;store();}});
+function tab(n){[1,2].forEach(k=>{$("t"+k).setAttribute("aria-selected",k===n);$("p"+k).hidden=k!==n;});window.scrollTo({top:0});}
+$("t1").onclick=()=>tab(1);$("t2").onclick=()=>tab(2);$("goQ").onclick=()=>tab(2);
+let warned=false;
+$("check").onclick=()=>{
+  const un=Q.filter((q,i)=>!document.querySelector(`input[name=r${i}]:checked`)).length;
+  if(un&&!warned){$("warn").textContent=`${un} question(s) unanswered. Press Check answers again to see your results anyway.`;warned=true;return;}
+  $("warn").textContent="";warned=false;
+  let right=0;const per={};
+  Q.forEach((q,i)=>{const box=$("q"+i),sel=box.querySelector("input:checked"),pick=sel?+sel.value:-1,ok=pick===q[3];
+    per[q[4]]=per[q[4]]||[0,0];per[q[4]][1]++;if(ok){right++;per[q[4]][0]++;}
+    box.classList.add("done");box.querySelectorAll("input").forEach(x=>x.disabled=true);
+    box.querySelectorAll(".opt").forEach((l,j)=>{l.classList.remove("good","bad");if(j===q[3])l.classList.add("good");else if(j===pick)l.classList.add("bad");});
+    box.dataset.res=ok?"right":"wrong";
+    box.querySelector(".fb").innerHTML=`<span class="v ${ok?"ok":"no"}">${ok?"✓ Correct.":pick<0?"No answer.":"✗ Not quite."}</span>Answer: <b>${L[q[3]]}</b>. ${esc(q[5])}`;});
+  $("score").innerHTML=`<b>${right} / ${Q.length}</b> &nbsp;correct<div class="chips">${Object.entries(per).map(([t,v])=>`<span>${t}: ${v[0]}/${v[1]}</span>`).join("")}</div>`;
+  $("score").classList.add("on");
+  $("filters").hidden=false;$("filters").innerHTML=["All","Wrong only"].map((t,k)=>`<button aria-pressed="${k===0}" data-f="${k}">${t}</button>`).join("");
+  $("check").disabled=true;window.scrollTo({top:0,behavior:"smooth"});
+};
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("filters").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll(".q").forEach(q=>q.hidden=b.dataset.f==="1"&&q.dataset.res==="right");});
+$("reset").onclick=()=>{saved={};store();render();$("score").classList.remove("on");$("filters").hidden=true;$("check").disabled=false;$("warn").textContent="";warned=false;window.scrollTo({top:0});};
+</script>
+
+</body></html>
